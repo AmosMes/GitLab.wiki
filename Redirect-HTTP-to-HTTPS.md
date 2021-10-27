@@ -23,3 +23,10 @@ nginx['ssl_certificate_key'] = "/etc/gitlab/ssl/abc.key
 external_url http://ipadress or dns name --- >this is a must , otherwise it will not work. And it means the ip to reach the server from the LAN.
 
 8. gitlab-ctl reconfigure
+
+
+* IN case you are working with GitLab Runners for automation you need to reregister them and configure them to work with SSL by creating a PEM file and implement it:
+1. openssl x509 -in cert.crt -out cert.pem -outform PEM
+2. cp cert.pem /etc/gitlab/ssl
+3. gitlab-runner register --tls-ca-file="/etc/gitlab/ssl/cert.pem"
+4. git config --system http.sslCAInfo /etc/gitlab/ssl/cert.crt
