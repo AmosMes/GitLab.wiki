@@ -1,10 +1,11 @@
 1. yum install -y openssl mod_ssl
-2. mkdir /etc/gitlab/ssl
-3. openssl genrsa -out abc.key 2048
-4. openssl req -new -key abc.key -out abc.csr
-5. openssl x509 -req -days 365 -in abc.csr -signkey abc.key -out abc.crt
-6. cp abc.key abc.crt /etc/gitlab/ssl
-7. vim /etc/gitlab/gitlab.rb
+2. cp /etc/gitlab/gitlab.rb /etc/gitlab/gitlab.rb.old 
+3. mkdir /etc/gitlab/ssl
+4. openssl genrsa -out abc.key 2048
+5. openssl req -new -key abc.key -out abc.csr
+6. openssl x509 -req -days 365 -in abc.csr -signkey abc.key -out abc.crt
+7. cp abc.key abc.crt /etc/gitlab/ssl
+8. vim /etc/gitlab/gitlab.rb
  
 look for nginx and edit the following lines in the file:
 
@@ -22,7 +23,7 @@ nginx['ssl_certificate_key'] = "/etc/gitlab/ssl/abc.key
 
 external_url http://ipadress or dns name --- >this is a must , otherwise it will not work. And it means the ip to reach the server from the LAN.
 
-8. gitlab-ctl reconfigure
+9. gitlab-ctl reconfigure
 
 
 * IN case you are working with GitLab Runners for automation you need to reregister them and configure them to work with SSL by creating a PEM file and implement it:
